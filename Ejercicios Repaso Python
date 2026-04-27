@@ -1,0 +1,43 @@
+""" Ejercicio 1 """
+
+# Códigos ANSI comunes
+class colors:
+    RESET = "\033[0m"
+    NEGRITA = "\033[1m"
+    ROJO = "\033[31m"
+    VERDE = "\033[32m"
+    AMARILLO = "\033[33m"
+    AZUL = "\033[34m"
+    MAGENTA = "\033[35m"
+    CIAN = "\033[36m"
+    FONDO_ROJO = "\033[41m"
+
+def imprimir_texto_color(texto, color, self):
+    if color == "rojo":
+        color = colors.ROJO
+    elif color == "verde":
+        color = colors.VERDE
+    elif color == "amarillo":
+        color = colors.AMARILLO
+    elif color == "azul":
+        color = colors.AZUL
+    elif color == "magenta":
+        color = colors.MAGENTA
+    elif color == "cyan":
+        color = colors.CIAN
+    elif color == "fondo_rojo":
+        color = colors.FONDO_ROJO
+    print(f"{color}{texto}{colors.RESET}") 
+# Función que imprime la línea.
+def print_line():
+    print(f"{colors.CIAN}{'='*20}{colors.RESET}")
+
+# Pedir número al usuario
+numero = int(input("Ingrese un número del que calcular la tabla de multiplicar: "))
+
+#Mostrar el valor por consola
+print(f"Tabla de multiplicar del número {numero}") # f es un operador que interpreta el valor entre llaves como una variable
+print_line()
+for i in range(1, 11):
+    print(f"{numero} x {i} = {numero * i}")
+print_line()
